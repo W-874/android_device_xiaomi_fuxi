@@ -20,9 +20,8 @@ TARGET_BOARD_FASTBOOT_INFO_FILE := $(DEVICE_PATH)/fastboot-info.txt
 
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/dolby-vision-recording/compatibility_matrix.xml
 
-# Use a locally supplied RSA-4096 key, never the public AOSP AVB test key.
-# For a local engineering build the build wrapper generates it in OUT_DIR.
-BOARD_AVB_KEY_PATH := $(or $(FUXI_STANDALONE_AVB_KEY),$(OUT_DIR)/fuxi-avb.pem)
+# The standalone AVB identity is independent of platform, OTA and APEX keys.
+BOARD_AVB_KEY_PATH := $(or $(FUXI_STANDALONE_AVB_KEY),vendor/uwu-priv/keys/avb/fuxi.pem)
 BOARD_AVB_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS :=
 BOARD_AVB_VBMETA_SYSTEM_KEY_PATH := $(BOARD_AVB_KEY_PATH)
