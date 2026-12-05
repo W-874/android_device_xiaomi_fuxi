@@ -1,5 +1,3 @@
-# Stock Dolby workers embed the VNDK33 AHandler base layout.
-$(call soong_config_set_bool,frameworks_av,legacy_vendor_ahandler,true)
 # Stock Dolby codecs allocate GraphicBuffer using the VNDK33 size.
 $(call soong_config_set_bool,libui,legacy_vendor_graphicbuffer,true)
 

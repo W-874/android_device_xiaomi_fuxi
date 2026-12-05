@@ -18,7 +18,7 @@ $(call inherit-product, vendor/xiaomi/fuxi/fuxi-vendor.mk)
 # Keep MusicFX as the standard per-session equalizer alongside global DAP.
 $(call soong_config_set_bool,lunaris_dolby,keep_stock_music_panel,true)
 
-# The stock DMS EventHandler uses the legacy vendor AHandler layout.
+# Stock Dolby Atmos and Dolby Vision workers use the VNDK33 AHandler layout.
 $(call soong_config_set_bool,frameworks_av,legacy_vendor_ahandler,true)
 
 # Dolby Atmos playback. The camera Codec2 product is configured separately.
